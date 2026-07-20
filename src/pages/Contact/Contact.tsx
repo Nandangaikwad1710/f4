@@ -39,7 +39,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-bold text-slate-500 text-sm uppercase tracking-wider mb-1">Email</p>
-                    <p className="text-lg font-medium">support@flyfour.in</p>
+                    <p className="text-lg font-medium">
+                      <a href="mailto:gaikwad.ankush@gmail.com" className="hover:text-primary transition-colors">gaikwad.ankush@gmail.com</a>
+                    </p>
                   </div>
                 </div>
                 
@@ -49,7 +51,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-bold text-slate-500 text-sm uppercase tracking-wider mb-1">Phone</p>
-                    <p className="text-lg font-medium">+91 98765 43210</p>
+                    <p className="text-lg font-medium">
+                      <a href="tel:+919766545470" className="hover:text-primary transition-colors">+91 97665 45470</a>
+                    </p>
                   </div>
                 </div>
 
@@ -80,7 +84,7 @@ const Contact = () => {
 
             {/* WhatsApp CTA */}
             <a 
-              href="https://wa.me/919876543210" 
+              href="https://wa.me/919766545470" 
               target="_blank" 
               rel="noreferrer"
               className="bg-emerald-500 hover:bg-emerald-600 text-white p-8 rounded-3xl shadow-xl flex items-center justify-between transition-all group"

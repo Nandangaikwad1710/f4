@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, CreditCard } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Chatbot from './Chatbot';
 import Prism from '../ui/Prism';
@@ -128,13 +128,13 @@ const Footer = () => {
               <div className="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center">
                 <span className="text-primary font-bold">@</span>
               </div>
-              support@flyfour.in
+              <a href="mailto:gaikwad.ankush@gmail.com" className="hover:text-primary transition-colors">gaikwad.ankush@gmail.com</a>
             </li>
             <li className="flex items-center gap-3">
               <div className="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center text-primary">
-                <CreditCard size={18} />
+                <Phone size={18} />
               </div>
-              +91 98765 43210
+              <a href="tel:+919766545470" className="hover:text-primary transition-colors">+91 97665 45470</a>
             </li>
             <li className="text-sm">
               Tech Hub, Sector 5, Ahmedabad,<br />Gujarat, India - 380001
@@ -144,7 +144,7 @@ const Footer = () => {
       </div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
-        <p>© 2026 Flyfour Infotech. All rights reserved.</p>
+        <p>© 2026 Flyfour Infotech. All rights reserved. <span className="text-slate-600 block md:inline md:ml-2">| Developed by Nandan Gaikwad</span></p>
         <div className="flex gap-6 mt-4 md:mt-0">
           <a href="#" className="hover:text-primary">Facebook</a>
           <a href="#" className="hover:text-primary">Twitter</a>
