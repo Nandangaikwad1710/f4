@@ -1,90 +1,55 @@
-import { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, Phone } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { Phone } from 'lucide-react';
 import Chatbot from './Chatbot';
-import Prism from '../ui/Prism';
+import Silk from '../ui/Silk';
+import CardNav from '../ui/CardNav';
+import type { CardNavItem } from '../ui/CardNav';
+
+
+
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Features', path: '/features' },
-    { name: 'Pricing', path: '/pricing' },
-    { name: 'About', path: '/about' },
-    { name: 'Contact', path: '/contact' },
+  const items: CardNavItem[] = [
+    {
+      label: "Explore",
+      bgColor: "#4f46e5",
+      textColor: "#fff",
+      links: [
+        { label: "Home", to: "/", ariaLabel: "Go to Home" },
+        { label: "Features", to: "/features", ariaLabel: "View Features" },
+        { label: "Pricing", to: "/pricing", ariaLabel: "View Pricing" }
+      ]
+    },
+    {
+      label: "Company",
+      bgColor: "#0f172a",
+      textColor: "#fff",
+      links: [
+        { label: "About Us", to: "/about", ariaLabel: "Learn about Us" },
+        { label: "Contact Us", to: "/contact", ariaLabel: "Contact Us" }
+      ]
+    },
+    {
+      label: "Demo",
+      bgColor: "#10b981",
+      textColor: "#fff",
+      links: [
+        { label: "Book a Demo", to: "/demo", ariaLabel: "Schedule a Demo" }
+      ]
+    }
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/60 backdrop-blur-md border-b border-white/20 shadow-sm" style={{ willChange: 'transform' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-20 items-center">
-          <div className="flex items-center gap-2">
-            <Link to="/" className="flex items-center gap-2 group">
-              <img src="/logo.png" alt="Fly4Infotech Logo" className="h-12 w-auto object-contain transform group-hover:scale-105 transition-transform" />
-            </Link>
-          </div>
-
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8 font-medium">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.name}
-                to={link.path}
-                className={({ isActive }) =>
-                  `hover:text-primary transition-colors relative ${isActive ? 'text-primary after:content-[""] after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-0.5 after:bg-primary' : 'text-muted'}`
-                }
-              >
-                {link.name}
-              </NavLink>
-            ))}
-            <Link to="/demo" className="btn-primary py-2 px-5 text-sm">
-              Get Free Demo
-            </Link>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="p-2 text-foreground">
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t border-border overflow-hidden"
-          >
-            <div className="flex flex-col p-4 gap-4">
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.name}
-                  to={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className="text-lg font-medium p-2 hover:bg-slate-50 rounded-lg"
-                >
-                  {link.name}
-                </NavLink>
-              ))}
-              <Link
-                to="/demo"
-                onClick={() => setIsOpen(false)}
-                className="btn-primary text-center py-3"
-              >
-                Get Free Demo
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+    <CardNav
+      logo="/logo.png"
+      logoAlt="Flyfour Infotech Logo"
+      items={items}
+      baseColor="rgba(255, 255, 255, 0.9)"
+      buttonBgColor="#4f46e5"
+      buttonTextColor="#fff"
+      ctaText="Free Demo"
+      ctaTo="/demo"
+    />
   );
 };
 
@@ -160,17 +125,12 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="min-h-screen flex flex-col relative">
       <div className="fixed inset-0 -z-10 bg-white">
-        <Prism
-          animationType="3drotate"
-          timeScale={0.15}
-          height={4.0}
-          baseWidth={6.0}
-          scale={3.0}
-          hueShift={-0.2}
-          colorFrequency={0.8}
-          noise={0.1}
-          glow={1.2}
-          transparent={true}
+        <Silk
+          speed={5}
+          scale={1}
+          color="#7B7481"
+          noiseIntensity={1.5}
+          rotation={0}
         />
         <div className="absolute inset-0 bg-white/70" />
       </div>

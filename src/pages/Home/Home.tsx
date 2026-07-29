@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import heroDashboard from "../../assets/hero-dashboard.png";
 import { Link } from "react-router-dom";
+import BlurText from "../../components/ui/BlurText";
 
 const Home = () => {
   return (
@@ -31,9 +32,14 @@ const Home = () => {
                 </span>
                 New: AI-Powered GST Reconciliation 
               </div>
-              <h1 className="text-5xl lg:text-6xl font-poppins font-extrabold leading-tight mb-6 adaptive-text">
-                Simplify Your Billing with Flyfour Infotech
-              </h1>
+              <BlurText
+                text="Simplify Your Billing with Flyfour Infotech"
+                tag="h1"
+                className="text-5xl lg:text-6xl font-poppins font-extrabold leading-tight mb-6 adaptive-text"
+                delay={100}
+                animateBy="words"
+                direction="top"
+              />
               <p className="text-xl text-slate-700 leading-relaxed mb-10 max-w-xl text-shadow-sm font-medium">
                 All-in-one GST billing, invoicing, and inventory management software designed for growing Indian businesses.
               </p>
